@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light" style=""><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>女子旅in佐渡島♡旅のしおり</title>
+    <!-- Google Fonts: Rounded font for cute look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@300;400;500&amp;family=M+PLUS+Rounded+1c:wght@400;500;700&amp;display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Pico CSS (Light version) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+
+    <style>
+      :root {
+        --primary-color: #00b4d8;
+        --secondary-color: #90e0ef;
+        --accent-color: #ffb7b2;
+        --text-color: #555;
+        --card-bg: #ffffff;
+        --bg-gradient: linear-gradient(180deg, #caf0f8 0%, #90e0ef 100%);
+      }
+
+      body {
+        font-family: 'M PLUS Rounded 1c', 'Kiwi Maru', sans-serif;
+        background: var(--bg-gradient);
+        color: var(--text-color);
+        min-height: 100vh;
+        margin: 0;
+        padding-bottom: 60px;
+        background-attachment: fixed; /* Parallax effect for background */
+      }
+
+      /* Override Pico defaults for document-style */
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: 'Kiwi Maru', serif;
+        color: #0077b6;
+      }
+
+      a {
+        text-decoration: none;
+        color: var(--primary-color);
+      }
+
+      /* Container */
+      .main-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      /* Header Section */
+      header {
+        text-align: center;
+        padding: 60px 20px 100px;
+        background-color: #ffffff;
+        border-bottom-left-radius: 50% 20px;
+        border-bottom-right-radius: 50% 20px;
+        box-shadow: 0 4px 15px rgba(144, 224, 239, 0.5);
+        margin-bottom: -40px;
+        position: relative;
+        z-index: 10;
+        overflow: hidden;
+      }
+
+      .header-title {
+        font-size: 2.5rem;
+        color: #0096c7;
+        margin-bottom: 10px;
+        text-shadow: 2px 2px 0px #caf0f8;
+        letter-spacing: 0.1em;
+      }
+
+      .header-subtitle {
+        font-size: 1.2rem;
+        color: #00b4d8;
+        font-weight: bold;
+      }
+
+      .wave-decoration {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 50px;
+        background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg"><path fill="%2390E0EF" fill-opacity="1" d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,224C672,245,768,267,864,250.7C960,235,1056,181,1152,165.3C1248,149,1344,171,1392,181.3L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+        background-size: cover;
+        opacity: 0.6;
+      }
+
+      /* Card Style */
+      .travel-card {
+        background: white;
+        border-radius: 20px;
+        padding: 0;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 25px rgba(0, 119, 182, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+        overflow: hidden;
+        border: 2px solid #fff;
+      }
+
+      .travel-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 119, 182, 0.2);
+      }
+
+      .card-image {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+      }
+
+      .card-content {
+        padding: 20px;
+      }
+
+      .time-badge {
+        display: inline-block;
+        background: #ade8f4;
+        color: #0077b6;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-weight: bold;
+        font-size: 0.9rem;
+        margin-bottom: 8px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      }
+
+      .spot-title {
+        font-size: 1.3rem;
+        margin-bottom: 8px;
+        color: #023e8a;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .spot-desc {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: #666;
+        margin-bottom: 15px;
+      }
+
+      .memo-box {
+        background-color: #fff4e6;
+        border-left: 4px solid #ffb7b2;
+        padding: 10px 15px;
+        border-radius: 0 8px 8px 0;
+        font-size: 0.9rem;
+        color: #e07a5f;
+        margin-top: 10px;
+      }
+
+      .map-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #0096c7;
+        font-size: 0.9rem;
+        font-weight: bold;
+        margin-top: 5px;
+      }
+
+      .map-link:hover {
+        text-decoration: underline;
+      }
+
+      /* Day Headers */
+      .day-header {
+        text-align: center;
+        margin: 50px 0 30px;
+        position: relative;
+      }
+
+      .day-tag {
+        background: #0077b6;
+        color: white;
+        padding: 8px 24px;
+        border-radius: 30px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        display: inline-block;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        position: relative;
+        z-index: 2;
+      }
+
+      .day-line {
+        position: absolute;
+        top: 50%;
+        left: 10%;
+        right: 10%;
+        height: 2px;
+        background: #ade8f4;
+        z-index: 1;
+      }
+
+      /* Timeline Connector */
+      .timeline {
+        position: relative;
+        padding-left: 20px;
+      }
+
+      .timeline::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 20px; /* Aligned with card center roughly if refined, but here simplified */
+        width: 2px;
+        background: rgba(255, 255, 255, 0.5);
+        z-index: -1;
+        display: none; /* Hidden for mobile simplicity, can enable if needed */
+      }
+
+      /* Checklist */
+      .checklist-container {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        margin-top: 50px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        border: 4px dashed #ade8f4;
+      }
+
+      .checklist-title {
+        text-align: center;
+        color: #0077b6;
+        margin-bottom: 20px;
+      }
+
+      .check-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 12px;
+        font-size: 1.1rem;
+        cursor: pointer;
+      }
+
+      .check-item input[type='checkbox'] {
+        margin-right: 15px;
+        width: 20px;
+        height: 20px;
+        accent-color: #00b4d8;
+      }
+
+      /* Footer */
+      footer {
+        text-align: center;
+        padding: 40px 20px;
+        font-size: 0.9rem;
+        color: #0077b6;
+        opacity: 0.8;
+      }
+
+      /* Responsive adjustments */
+      @media (min-width: 768px) {
+        .timeline-layout {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 20px;
+          align-items: start;
+        }
+        .timeline-layout .travel-card:nth-child(even) {
+          margin-top: 60px; /* Staggered look */
+        }
+      }
+
+      /* Icons */
+      .icon-box {
+        width: 30px;
+        height: 30px;
+        background: #e0f7fa;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #0096c7;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body style="">
+    <header>
+      <div class="header-title">
+        <i class="fa-solid fa-gem" style="color: #ade8f4; font-size: 1.5rem; vertical-align: middle"></i>
+        女子旅in佐渡島
+        <i class="fa-solid fa-gem" style="color: #ade8f4; font-size: 1.5rem; vertical-align: middle"></i>
+      </div>
+      <div class="header-subtitle">
+        <span style="background: #e0f7fa; padding: 5px 15px; border-radius: 20px; color: #0077b6">
+          1泊2日 満喫プラン
+        </span>
+      </div>
+      <div class="wave-decoration"></div>
+    </header>
+
+    <div class="main-container">
+      <!-- DAY 1 START -->
+      <div class="day-header">
+        <div class="day-line"></div>
+        <div class="day-tag">Day 1 : 6/13 (Fri)</div>
+      </div>
+
+      <!-- 1. Arrival -->
+      <div class="travel-card">
+        <img src="https://sspark.genspark.ai/cfimages?u1=rgf4n0hxuSAIyPvC1iGO7ovpC9ePqgdVLw9BnQ5IvSdX6O9eFLO9rzCkfavCsKzApLAjpIFFue6PffTxNknaaShDFokpOBeT3B%2BBKFvZFXQ3MRdQTTgWEgGfqBfW6%2Fz%2BAuKty2fhOffUAJiqmrhcYHrP&amp;u2=5NCFfiio0r8JKnUw&amp;width=2560" alt="両津港" class="card-image" data-height-listener-added="true">
+        <div class="card-content">
+          <div class="time-badge"><i class="far fa-clock"></i> 11:00</div>
+          <h3 class="spot-title">両津港 到着 🛳️</h3>
+          <p class="spot-desc">佐渡の玄関口、両津港に到着！潮風を感じながら、いよいよ女子旅スタート♡</p>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Ryotsu+Port+Sado" target="_blank" class="map-link">
+            <i class="fas fa-map-marker-alt"></i> Google Mapで見る
+          </a>
+        </div>
+      </div>
+
+      <!-- 2. Lunch -->
+      <div class="travel-card">
+        <img src="https://sspark.genspark.ai/cfimages?u1=dM%2FxaFrtnqmkwzoy4Wsoqz%2Bpr2gO60GI2NZePmniM7Vl5nMfcUTtGl1oSm3kezxYx3GnmIZC0ECU7zyyOQBc7gH8V1BPkwL4jf7Z%2FB7ZaJtqOzvm8AEKW0sdOD01IProbGS5XVndJoY%3D&amp;u2=e%2BJgk29HKBl9ww3E&amp;width=2560" alt="食堂 十兵衛" class="card-image" data-height-listener-added="true">
+        <div class="card-content">
+          <div class="time-badge"><i class="fas fa-utensils"></i> ランチ</div>
+          <h3 class="spot-title">食堂 十兵衛（じゅうべえ） 🍤</h3>
+          <p class="spot-desc">
+            ご当地感たっぷりの人気店で腹ごしらえ！佐渡の新鮮な海鮮やお肉料理でエネルギーチャージ。
+          </p>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Shokudo+Jubei+Sado" target="_blank" class="map-link">
+            <i class="fas fa-map-marker-alt"></i> Google Mapで見る
+          </a>
+        </div>
+      </div>
+
+      <!-- 3. Gold Mine -->
+      <div class="travel-card">
+        <img src="https://sspark.genspark.ai/cfimages?u1=1ZJzMGVYBjU%2FMf%2FWHip3M5MVLj70W51DO8F9GcnraX5EtsdmAZiVMUx4W74RusxGRhkQ0PPoQ4WPW7Zg5bHw6UNoCEiDNACuo327J8UcMhKGhyDQ&amp;u2=DML4SOR13GU9MEIb&amp;width=2560" alt="佐渡金山 道遊坑" class="card-image" data-height-listener-added="true">
+        <div class="card-content">
+          <div class="time-badge"><i class="far fa-clock"></i> 13:30頃</div>
+          <h3 class="spot-title">佐渡金山（世界遺産） ⛏️</h3>
+          <p class="spot-desc">世界遺産に登録された佐渡金山へ！「道遊坑コース」は近代的な坑道で写真映えも◎。</p>
+          <div class="memo-box">
+            <i class="fas fa-lightbulb"></i> <b>Check!</b><br>
+            坑内は年中10℃前後でひんやり。薄手の羽織が必須です！
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Sado+Gold+Mine" target="_blank" class="map-link">
+            <i class="fas fa-map-marker-alt"></i> Google Mapで見る
+          </a>
+        </div>
+      </div>
+
+      <!-- 4. Gold Panning -->
+      <div class="travel-card">
+        <img src="https://sspark.genspark.ai/cfimages?u1=tZCAeyb2CBYTKfBoun87GN1sSiLJBR4wID44HATh23XHXh4SX%2B2qiPDM3KHB9Ntum%2Bic9fNL4IWCc%2FHvz8kkemzwQH79T3ds&amp;u2=Leci45tvqlo6mjrd&amp;width=2560" alt="砂金採り体験" class="card-image" data-height-listener-added="true">
+        <div class="card-content">
+          <div class="time-badge"><i class="far fa-clock"></i> 15:30頃</div>
+          <h3 class="spot-title">砂金採り体験 ✨</h3>
+          <p class="spot-desc">
+            一攫千金！？童心に帰って砂金探しに夢中になろう。採った砂金は小瓶に入れて持ち帰れるので、最高のお土産に♡
+          </p>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Sado+Nishimikawa+Gold+Park" target="_blank" class="map-link">
+            <i class="fas fa-map-marker-alt"></i> Google Mapで見る (佐渡西三川ゴールドパーク)
+          </a>
+        </div>
+      </div>
+
+      <!-- 5. Hotel -->
+      <div class="travel-card">
+        <img src="https://sspark.genspark.ai/cfimages?u1=X2s6lRaJsbZZOVnaRVELrpHHbDv%2FdVZNboR2CwwPdPIu7U7lDykgKCrjon%2FlTEdICgjbdC4%2BMOUm7DFvg%2B4%3D&amp;u2=J3NSJIKC%2FmUl7lIh&amp;width=2560" alt="ホテル大佐渡" class="card-image" data-height-listener-added="true">
+        <div class="card-content">
+          <div class="time-badge"><i class="fas fa-hotel"></i> 17:00 Check-in</div>
+          <h3 class="spot-title">ホテル大佐渡 🏨</h3>
+          <p class="spot-desc">高台に位置する絶景ホテル。日本海に沈む夕日は息をのむ美しさ。温泉で疲れを癒やして。</p>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+Oosado" target="_blank" class="map-link">
+            <i class="fas fa-map-marker-alt"></i> Google Mapで見る
+          </a>
+        </div>
+      </div>
+
+      <!-- 6. Dinner -->
+      <div class="travel-card">
+        <img src="https://sspark.genspark.ai/cfimages?u1=PzxemCyydf7CRBTZn7BF%2BFZstiA8exfgXxZDKE1F39oYB2jIozWwLEXkHn%2BJv%2FadpoWbIgUAub2uVs1xHZs24V24UpC%2FQhGgfVNnwplekC5J7Bwq&amp;u2=%2F1qRVAdXVP9ot2OU&amp;width=2560" alt="夕食 和会席" class="card-image" data-height-listener-added="true">
+        <div class="card-content">
+          <div class="time-badge"><i class="fas fa-wine-glass"></i> 夕食</div>
+          <h3 class="spot-title">佐渡の美食＆地酒 🍶</h3>
+          <p class="spot-desc">
+            佐渡産の魚介を中心とした豪華な和会席。北雪や真野鶴など、佐渡が誇る地酒とのペアリングを楽しんで。
+          </p>
+        </div>
+      </div>
+
+      <!-- DAY 2 START -->
+      <div class="day-header">
+        <div class="day-line"></div>
+        <div class="day-tag">Day 2 : 6/14 (Sat)</div>
+      </div>
+
+      <!-- 7. Breakfast -->
+      <div class="travel-card" style="border-left: 5px solid #ade8f4">
+        <div class="card-content" style="padding: 15px 20px">
+          <h3 class="spot-title" style="font-size: 1.1rem; margin: 0">
+            <i class="fas fa-coffee"></i> ホテルで朝食 &amp; 9:30頃 出発 🚗
+          </h3>
+        </div>
+      </div>
+
+      <!-- 8. Onogame -->
+      <div class="travel-card">
+        <img src="https://sspark.genspark.ai/cfimages?u1=GowD8i2PG71mK1dk9iW38Rdc3IggoTRnyowFt8KknjVsrqTaEX6BnJUVLsR0%2BPbVAWtlK4QiasAAFY%2Bwyy1fhCmJKWo0OqRIMFfhu%2FTwuWgstMsroYkAHGw7SrBSV%2F46&amp;u2=ccnp0x8TOH79Fz%2Bc&amp;width=2560" alt="大野亀 トビシマカンゾウ" class="card-image" data-height-listener-added="true">
+        <div class="card-content">
+          <div class="time-badge"><i class="far fa-clock"></i> 午前中</div>
+          <h3 class="spot-title">大野亀（おおのがめ） 🌼</h3>
+          <p class="spot-desc">
+            佐渡屈指の絶景スポット！6月中旬はちょうど「トビシマカンゾウ」の黄色い花が一面に咲き誇るベストシーズン。海と花のコントラストが最高♡
+          </p>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Onogame+Sado" target="_blank" class="map-link">
+            <i class="fas fa-map-marker-alt"></i> Google Mapで見る
+          </a>
+        </div>
+      </div>
+
+      <!-- 9. Cafe -->
+      <div class="travel-card">
+        <img src="https://sspark.genspark.ai/cfimages?u1=I7DGVnQND%2B0aUtgF%2BJH6icnIXnkXXSc4xuwALE%2FNMm2bcZIkmWod2O94MFbq8ah1RT1ttoJpq1tIkkRjD12Gyf8NElWY6vnaW86G3Hq3kaYZ3%2Bc2vsN3o%2BGt83xkKw%3D%3D&amp;u2=Fw9ADUYSuW8%2BMeGK&amp;width=2560" alt="しまふうみ カフェ" class="card-image" data-height-listener-added="true">
+        <div class="card-content">
+          <div class="time-badge"><i class="fas fa-mug-hot"></i> おやつ/ランチ</div>
+          <h3 class="spot-title">しまふうみ（長浜） 🍰</h3>
+          <p class="spot-desc">
+            海が目の前に広がるおしゃれなベーカリーカフェ。テラス席で潮風を感じながら、美味しいパンやスイーツでチルタイム。
+          </p>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Shimafumi+Sado" target="_blank" class="map-link">
+            <i class="fas fa-map-marker-alt"></i> Google Mapで見る
+          </a>
+        </div>
+      </div>
+
+      <!-- 10. Souvenir/Return -->
+      <div class="travel-card">
+        <img src="https://sspark.genspark.ai/cfimages?u1=6v9nEGhHNdW08M81D2lgK3kZ0TlsfjD6aHu7wxGlP2iwCgHJfekzmrCgSf1qnISutXl28GwTwQMCjUrxQ3rfFTmipGvSdUSJdldFbKEOnsuq&amp;u2=kauY4bcAZ7VoTn1a&amp;width=2560" alt="佐渡 お土産" class="card-image" data-height-listener-added="true">
+        <div class="card-content">
+          <div class="time-badge"><i class="fas fa-shopping-bag"></i> 15:00頃</div>
+          <h3 class="spot-title">両津港でお土産探し 🎁</h3>
+          <p class="spot-desc">
+            旅の締めくくりにお土産タイム。佐渡バター、朱鷺グッズ、海産物など、思い出をたくさん詰め込んで。
+          </p>
+          <div class="memo-box" style="background-color: #e0f7fa; border-color: #00b4d8; color: #023e8a">
+            <i class="fas fa-ship"></i> <b>16:00 両津港 発</b><br>
+            楽しかった旅もこれにて終了。気をつけて帰ろうね！
+          </div>
+        </div>
+      </div>
+
+      <!-- Checklist -->
+      <div class="checklist-container">
+        <h3 class="checklist-title"><i class="fas fa-suitcase"></i> 持ち物チェックリスト</h3>
+
+        <label class="check-item"> <input type="checkbox"> 薄手の羽織（金山は寒いです！） </label>
+        <label class="check-item"> <input type="checkbox"> カメラ / スマホ充電器 📷 </label>
+        <label class="check-item"> <input type="checkbox"> 日焼け止め（海沿いは必須） </label>
+        <label class="check-item"> <input type="checkbox"> 帽子 / サングラス 🕶️ </label>
+        <label class="check-item"> <input type="checkbox"> 歩きやすい靴（坑道や散策用） 👟 </label>
+        <label class="check-item"> <input type="checkbox"> エコバッグ（お土産いっぱい買う用） </label>
+      </div>
+    </div>
+
+    <footer>
+      <p>Created for Sado Girls Trip 2024 💙</p>
+      <p>Have a wonderful trip!</p>
+    </footer>
+  
+
+</body></html>
